@@ -31,8 +31,9 @@ jobs:
       env:
         UK_PROXY: ${{ secrets.UK_PROXY }}
       run: |
+        python3 proxy_step.py
         echo "IS_PROXY=true" >> $GITHUB_ENV
-        echo "PROXY_SERVER=$UK_PROXY" >> $GITHUB_ENV
+        echo "PROXY_SERVER=http://127.0.0.1:1080" >> $GITHUB_ENV
 
     - name: 🚀 运行续期脚本
       env:
