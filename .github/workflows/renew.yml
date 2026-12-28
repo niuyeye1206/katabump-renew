@@ -29,9 +29,10 @@ jobs:
     - name: ⚙ 设置代理 (sing-box)
       continue-on-error: true
       env:
-        NODE_LINK: ${{ secrets.NODE_LINK }}
+        UK_PROXY: ${{ secrets.UK_PROXY }}
       run: |
-        bash <(wget -qO- https://main.ssss.nyc.mn/setup_proxy.sh)
+        echo "IS_PROXY=true" >> $GITHUB_ENV
+        echo "PROXY_SERVER=$UK_PROXY" >> $GITHUB_ENV
 
     - name: 🚀 运行续期脚本
       env:
